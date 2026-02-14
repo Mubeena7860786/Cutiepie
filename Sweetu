@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<title>For Anijar 💗</title>
+
+<style>
+body{
+margin:0;
+font-family:'Cormorant Garamond',serif;
+color:white;
+text-align:center;
+overflow:hidden;
+background:black;
+}
+
+/* ONLINE AURORA VIDEO */
+video{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-3;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:linear-gradient(#000000aa,#140010dd);
+z-index:-2;
+}
+
+/* CHAPTERS */
+.chapter{
+position:fixed;
+inset:0;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.show{display:flex}
+
+/* FONTS */
+.title{
+font-family:'Dancing Script',cursive;
+font-size:42px;
+margin-bottom:15px;
+}
+
+.text{
+font-size:22px;
+max-width:720px;
+}
+
+.btn{
+margin-top:30px;
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:#ff7ac8;
+color:white;
+font-size:17px;
+}
+
+/* HEARTS */
+.heart{
+position:fixed;
+bottom:-20px;
+animation:float 8s linear forwards;
+}
+@keyframes float{to{transform:translateY(-120vh)}}
+
+/* CAKE */
+.cake{font-size:95px;cursor:pointer;margin-top:20px}
+
+/* SECRET */
+#secretBox{
+display:none;
+margin-top:20px;
+font-size:22px;
+max-width:700px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ONLINE AURORA VIDEO (no download needed) -->
+<video autoplay muted loop playsinline>
+<source src="https://cdn.coverr.co/videos/coverr-aurora-borealis-1570/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- SOFT ONLINE ROMANTIC MUSIC -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-background-112191.mp3">
+</audio>
+
+<!-- CHAPTER 1 -->
+<div id="c1" class="chapter show">
+<div class="title">A small surprise…</div>
+<div class="text">Sometimes the most gentle moments carry the deepest feelings.</div>
+<button class="btn" onclick="next(2)">Continue</button>
+</div>
+
+<!-- CHAPTER 2 -->
+<div id="c2" class="chapter">
+<div class="title">For You 🎁</div>
+<div style="font-size:100px">🎁</div>
+<button class="btn" onclick="startSite()">Open Gift</button>
+</div>
+
+<!-- CHAPTER 3 -->
+<div id="c3" class="chapter">
+<div class="title">Shonamoni wishing Anijar 💗</div>
+<div class="text">May your life feel calm, bright, and filled with beautiful surprises.</div>
+<button class="btn" onclick="next(4)">Next</button>
+</div>
+
+<!-- CHAPTER 4 TYPING -->
+<div id="c4" class="chapter">
+<div class="title">A few words…</div>
+<div id="typing" class="text"></div>
+<button class="btn" onclick="next(5)">Next</button>
+</div>
+
+<!-- CHAPTER 5 CAKE -->
+<div id="c5" class="chapter">
+<div class="title">Make a wish 🎂</div>
+<div class="cake" onclick="confetti()">🎂</div>
+<div class="text">Tap the cake</div>
+<button class="btn" onclick="next(6)">Final Message</button>
+</div>
+
+<!-- CHAPTER 6 SECRET -->
+<div id="c6" class="chapter">
+<div class="title">One last thing…</div>
+<button class="btn" onclick="unlock()">Unlock Secret</button>
+<div id="secretBox">
+You became special in ways I never expected —
+softly, naturally, beautifully.
+
+Your happiness matters,
+your dreams matter,
+and your smile truly matters.
+
+I hope life always keeps you safe,
+successful,
+and surrounded with warmth.
+
+<b>Loads of love, sweetheart 💗</b>
+</div>
+</div>
+
+<script>
+
+/* CHAPTER NAV */
+function next(n){
+document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('show'));
+document.getElementById('c'+n).classList.add('show');
+}
+
+/* START AFTER GIFT */
+function startSite(){
+music.play().catch(()=>{});
+hearts();
+next(3);
+typing();
+}
+
+/* HEART FLOAT */
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(16+Math.random()*26)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},500);
+}
+
+/* TYPING */
+let msg=`Some people enter life quietly…
+yet become deeply important.
+
+Your presence brings comfort,
+your smile brings warmth,
+and your happiness truly matters.
+
+Today is simply about celebrating you. 💫`;
+
+let i=0;
+function typing(){
+if(i<msg.length){
+typing.innerHTML+=msg[i++];
+setTimeout(typing,35);
+}
+}
+
+/* CONFETTI */
+function confetti(){
+for(let i=0;i<60;i++){
+let d=document.createElement("div");
+d.style.position="fixed";
+d.style.top="-10px";
+d.style.left=Math.random()*100+"vw";
+d.style.width="8px";d.style.height="12px";
+d.style.background=`hsl(${Math.random()*360},100%,70%)`;
+d.style.transition="4s";
+document.body.appendChild(d);
+setTimeout(()=>{d.style.transform="translateY(110vh) rotate(360deg)";},10);
+setTimeout(()=>d.remove(),4000);
+}
+}
+
+/* PASSWORD */
+function unlock(){
+let p=prompt("Enter password:");
+if(p==="shonamoni"){
+secretBox.style.display="block";
+}
+}
+
+</script>
+
+</body>
+</html>
